@@ -26,3 +26,39 @@ Final evaluation once per locked design on final origin; report MAE/RMSE in perc
 
 ## Local audit before acceptance (not yet executed)
 Use notebook Step 39 to assert unique keys, target identity, explicit predictor allowlists, exact joins, maturity and development-fold cutoff; compute matched fold counts without reading holdout target values beyond finite availability. Audit economic extremes on development features only, e.g. counts above |100%| for annual growth, inspect original counts/flags for suspect observations without altering raw data. Compare two-year vs three-year ZBP reference lag on matched development eligibility; three-year sensitivity is not a vintage reconstruction. Retain originals, document exact source file hashes and retrieval dates privately; do not commit raw or processed datasets, local paths, credentials or purchase criteria. User must run local notebook checks and share aggregate results. No independent execution of source data. D01 go/no-go review follows; D02 requires reproducible notebook restart/run-all, source manifest, final data quality and leakage tests; A01 and M01 require subsequent approval gates.
+
+
+## Step 39.1–39.4 — Owner-run audit evidence (2026-12-13)
+Reported by owner from local notebook; not independently rerun. FHFA and Zillow integrity/target alignment PASS; three predictor allowlists PASS. All 14 proposed matched development folds meet the preliminary >=2 training origin years and nonzero test rows rule.
+
+| Source / horizon | Development origin | Training rows | Training origin years | Test rows |
+|---|---:|---:|---:|---:|
+| Zillow 5 | 2012 | 285 | 2 | 141 |
+| Zillow 5 | 2013 | 427 | 3 | 142 |
+| Zillow 5 | 2014 | 568 | 4 | 141 |
+| FHFA 10 | 2000 | 645 | 10 | 140 |
+| FHFA 10 | 2002 | 849 | 12 | 140 |
+| FHFA 10 | 2004 | 1073 | 14 | 142 |
+| FHFA 5 | 2010 | 547 | 4 | 135 |
+| FHFA 5 | 2012 | 823 | 6 | 138 |
+| FHFA 5 | 2014 | 1102 | 8 | 137 |
+| Zillow 1 | 2014 | 1126 | 8 | 141 |
+| Zillow 1 | 2015 | 1268 | 9 | 138 |
+| Zillow 1 | 2019 | 1819 | 13 | 136 |
+| Zillow 1 | 2020 | 1955 | 14 | 137 |
+| Zillow 1 | 2022 | 2228 | 16 | 148 |
+
+Zillow 5y first two folds below 500 training rows; later fold 568. The 500-row criterion applies to the overall academic dataset, not proof of per-fold adequacy. Two to four training origin years and overlapping development labels warrant fixed low-complexity candidates and cautious interpretation; no extensive tuning or claim of independent market cycles.
+
+Outlier screening before 2020: annual employment growth >100% in 7/3466 values; 3-year in 32/3141; 5-year in 72/2844. Annual employment maximum 1006.19%, 5-year maximum 1491.18%; five-year establishment maximum 1110%. Counts are feature-observations, not unique records. No deletion, clipping or causal explanation established. Underlying numerator/denominator/flags inspection pending; use fold-specific training-only EDA before modeling. Screening through 2019 does not constitute training-only EDA for earlier folds or the FHFA 10y holdout; do not reuse those aggregate distributions for model selection.
+
+| Source | ZBP lag | Usable 5y rows | Train at 2020 | Test at 2020 | 2025 forecastable ZIPs |
+|---|---:|---:|---:|---:|---:|
+| FHFA | 2 | 2704 | 1922 | 128 | 140 |
+| FHFA | 3 | 2575 | 1789 | 127 | 140 |
+| Zillow | 2 | 2229 | 1410 | 137 | 149 |
+| Zillow | 3 | 2236 | 1413 | 136 | 149 |
+
+Lag sensitivity measures eligibility only, not prediction accuracy; two-year lag remains provisional, three-year robustness candidate. Actual historic releases not exhaustively verified. No holdout performance measured.
+
+Remaining D01 work: Step 39.5 private source fingerprint and local notebook checkpoint, Step 39.6 inspect extreme annual economic growth inputs and flags using primary-model development-eligible historical features only, report aggregate dispositions; explicitly defer fold-specific treatment decisions to A01. Verify local artifact availability and document any missing source evidence. D02 run-all reproducibility and full feature audit remain separate gates. No training or merge authorized by these results.
