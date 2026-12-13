@@ -1,6 +1,6 @@
 # Project charter and checkpoint
 
-Status: G01 accepted; PR #4 merged and verified; D01 source preparation and preliminary feasibility completed through owner-run Step 38. Owner approved candidate model design for further development. D01 local audit and formal acceptance pending; no modeling performed.
+Status: G01 accepted; PR #4 merged and verified; D01 source preparation and preliminary feasibility completed through owner-run Step 38. Owner approved candidate model design for further development. D01 local audit Steps 39.1–39.4 reported PASS; provenance and outlier disposition pending formal acceptance; no modeling performed.
 Initial objective: MBA 563 Module 8 Field Data Project, with a later optional decision-support extension.
 
 ## Business question
@@ -14,7 +14,7 @@ Approved development candidates: Zillow 5-year (primary A/B/C), FHFA 10-year (su
 | ID | Work item | Acceptance criteria | State |
 |---|---|---|---|
 | G01 | Governance baseline | Owner reviews and accepts rules and charter | Accepted; #1 closed |
-| D01 | Dataset feasibility | Compare FHFA, Zillow and Redfin official downloads, coverage, terms, property type and time span; profile actual candidate data where accessible; show at least 500 usable observations and feasible non-leaking chronological holdout, or report blocker | Active; #3; empirical counts through Step 38; Step 39 local audit and acceptance pending |
+| D01 | Dataset feasibility | Compare FHFA, Zillow and Redfin official downloads, coverage, terms, property type and time span; profile actual candidate data where accessible; show at least 500 usable observations and feasible non-leaking chronological holdout, or report blocker | Active; #3; empirical counts through Step 38; Steps 39.1–39.4 reported; provenance/outlier disposition and acceptance pending |
 | D02 | Data preparation | Reproducible Python load, cleaning, exact horizon labels, feature construction, source manifest and quality checks | Planned |
 | A01 | Exploratory analysis | Distributions, missingness, market variation, meaningful plots and interpretation | Planned |
 | M01 | Modeling and validation | Historical benchmark, linear regression and/or decision tree regression; locked chronological test and error metrics, evidence of no label leakage | Planned |
@@ -38,4 +38,4 @@ Academic minimum: Python, at least 500 rows per Module 5 live-session guidance, 
 - G01 accepted via PR #2, merge 7b8bea555124a4d80dfb061ed05a5caccd0bde8f. WRAP/NEXT and Step 12 checkpoint accepted via PR #4, merge 712f751197bedbc79112d82f624b7c48226069c6; previous pending-review language superseded.
 - D01 five approved candidate sources: FHFA, Gazetteer, Zillow ZHVI, FRED, Census ZBP. Redfin documentary comparator only. Owner-approved model priorities above. Evidence through Step 38 in issue #3 and docs/data/D01_SOURCE_MANIFEST.md; earlier docs/data/D01_FEASIBILITY.md is historical checkpoint.
 - Latest 2025 complete feature coverage 140 FHFA and 149 Zillow out of 155. All source/horizon sample counts above 500 before temporal split; Zillow 10y has zero matured training at 2015 test and FHFA 10y C has only four origin years; both deferred.
-- NEXT: Step 39 local audit (integrity, target/feature alignment, matched development fold counts, outlier review on development data, 3-year Census lag sensitivity, local source manifest). No model fit or holdout performance inspection. Review D01_VALIDATION.md and request explicit merge/acceptance; keep D01 open until audit and acceptance. D02 reproducibility gate follows. All safeguards unchanged.
+- NEXT: Step 39.5 private source fingerprint and local notebook checkpoint; Step 39.6 inspect economic extreme growth inputs/flags, document aggregate dispositions. Steps 39.1–39.4 owner-reported integrity/target alignment, predictor screening, all 14 matched folds and lag eligibility sensitivity recorded in D01_VALIDATION.md. No model fit or holdout scoring. D01 remains open pending audit disposition and explicit reviewed-head merge/acceptance; D02 reproducibility follows. All safeguards unchanged.
