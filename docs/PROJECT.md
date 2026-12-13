@@ -1,6 +1,6 @@
 # Project charter and checkpoint
 
-Status: G01 and D01 accepted (PR #5 verified merge; #3 closed). D02 owner acceptance with exceptions recorded through Step 43.6; formal repository acceptance pending reviewed-head merge. A01 next. No model trained.
+Status: G01 and D01 accepted; D02 accepted with exceptions (PR #7 verified merge; #6 closed). A01 owner accepted streamlined EDA through Step 49; exact-head merge pending. M01 next. No model trained.
 Initial objective: MBA 563 Module 8 Field Data Project, with a later optional decision-support extension.
 
 ## Business question
@@ -15,8 +15,8 @@ Approved development candidates: Zillow 5-year (primary A/B/C), FHFA 10-year (su
 |---|---|---|---|
 | G01 | Governance baseline | Owner reviews and accepts rules and charter | Accepted; #1 closed |
 | D01 | Dataset feasibility | Compare FHFA, Zillow and Redfin official downloads, coverage, terms, property type and time span; profile actual candidate data where accessible; show at least 500 usable observations and feasible non-leaking chronological holdout, or report blocker | Accepted; #3 closed; PR #5 verified merge |
-| D02 | Data preparation | Reproducible Python load, cleaning, exact horizon labels, feature construction, source manifest and quality checks | Owner accepted with exceptions; #6; reviewed-head merge pending |
-| A01 | Exploratory analysis | Distributions, missingness, market variation, meaningful plots and interpretation | Planned |
+| D02 | Data preparation | Reproducible Python load, cleaning, exact horizon labels, feature construction, source manifest and quality checks | Accepted with exceptions; #6 closed; PR #7 verified merge |
+| A01 | Exploratory analysis | Distributions, missingness, market variation, meaningful plots and interpretation | Owner accepted primary EDA and compact comparative assessment; #8; merge pending |
 | M01 | Modeling and validation | Historical benchmark, linear regression and/or decision tree regression; locked chronological test and error metrics, evidence of no label leakage | Planned |
 | R01 | Academic deliverable | Executable notebook with question, source, preparation, EDA, model performance, limitations and business interpretation; confirm full Canvas rubric with owner | Planned |
 | F01 | Future enhancement | Separate owner-approved phase: townhouse data, property-level evaluation and ownership/transaction costs | Deferred |
@@ -24,7 +24,7 @@ Approved development candidates: Zillow 5-year (primary A/B/C), FHFA 10-year (su
 ## Validation gates
 D01 is a go/no-go gate: verify actual date ranges and geographic coverage, exact horizon outcomes, sample size after filtering, and sufficient temporal development/test origins (not assumed independent). At origin T, training outcome dates must be no later than T; do not use outcomes from later dates even if training feature dates precede T. Use strict prior-year outcome buffer; do not change approved horizon without review. See docs/data/D01_VALIDATION.md for accepted protocol, narrow temporal coverage and retrospective-vintage limitations.
 
-Academic minimum: Python, at least 500 rows per Module 5 live-session guidance, a course-approved supervised or unsupervised algorithm, data preparation, EDA, model performance and business interpretation. Full assignment rubric remains to be confirmed.
+Academic minimum: Python, at least 500 rows per Module 5 live-session guidance, a course-approved supervised or unsupervised algorithm, data preparation, EDA, model performance and business interpretation. Owner supplied complete 10-point rubric: business problem (3), preparation and algorithm (3), evaluation and suggested 250–500-word summary (4). All code, plots and comments in local Jupyter notebook. See docs/data/A01_ACCEPTANCE.md.
 
 ## Planned repository layout
 - AGENTS.md: governance.
@@ -40,4 +40,6 @@ Academic minimum: Python, at least 500 rows per Module 5 live-session guidance, 
 - Latest 2025 complete feature coverage 140 FHFA and 149 Zillow out of 155. All source/horizon sample counts above 500 before temporal split; Zillow 10y has zero matured training at 2015 test and FHFA 10y C has only four origin years; both deferred.
 - D01 formally accepted and merged via PR #5, 6ddb3087f7c7be92148bd17f73da39e007aed406; issue #3 closed. Earlier pending status in D01 documents is superseded by acceptance comment.
 - D02 owner-run results and waiver in docs/data/D02_ACCEPTANCE.md: 35/35 fingerprint gate, cache parity, regression PASS, 48/52 feature-source checks PASS, 18/18 chronological folds PASS. Geography recalculation and full clean-kernel/local-only confirmation waived, not passed. Preserve limitations and recommend full replay before R01.
-- NEXT: approve exact D02 PR head, verify merge, close #6 with exceptions; then A01 development-only EDA starting with primary Zillow 5-year model. No fit or protected holdout scoring. All governance and privacy safeguards unchanged.
+- D02 formally accepted with documented exceptions via PR #7, b536a5bd1938d79f146eef41dfa37869fa4606dc; #6 closed. Prior pending status superseded.
+- A01 owner-approved acceptance through Step 49: detailed primary Zillow 5y EDA; compact comparative target summaries across 14 folds; detailed comparative EDA deferred. Retain predictors/observations and all validation safeguards. See docs/data/A01_ACCEPTANCE.md.
+- NEXT: approve exact A01 PR head, verify merge, close #8, initiate M01 primary Zillow 5y fixed-candidate development comparisons. No protected holdout scoring until selection is locked. Preserve all D01/D02 limitations and gates.
