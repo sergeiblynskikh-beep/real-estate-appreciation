@@ -30,3 +30,6 @@ Geographic universe 155; Zillow 149 (96.13%), FHFA 145, all 145 overlap, six lac
 | Zillow 10 | 1618 | 1548 | 2015 | 0 / 0 / 148 | 0 / 0 / 138 |
 
 Native 2025 feature-complete forecasts eligible: FHFA 140/155 (90.32%); Zillow 149/155 (96.13%), identical across configs. These are availability counts, not model quality. All latest outcomes 2025; strict prior-year maturity buffer. Complete target counts before predictors: FHFA 6178/5607/4890, Zillow 3701/3105/2363 (1/5/10y); common 3576/3000/2283, common ZIPs 145/144/144. Source/horizon candidates approved for development, not final performance. Further D01 audit and formal acceptance pending; see D01_VALIDATION.md.
+
+## Local provenance update — Step 39.5
+Owner reports all 34 expected input files present with positive byte sizes and SHA-256 fingerprints generated. Shared table truncates hashes; full digests are retained locally, not copied here. Exact retrieval dates, source authenticity and any derived FHFA CSV cache consistency remain to be confirmed during D02. No files independently accessed or hashed by assistant.
