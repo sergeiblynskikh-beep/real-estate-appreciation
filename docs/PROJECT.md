@@ -1,6 +1,6 @@
 # Project charter and checkpoint
 
-Status: G01 and D01 accepted; D02 accepted with exceptions (PR #7 verified merge; #6 closed). A01 owner accepted streamlined EDA through Step 49; exact-head merge pending. M01 next. No model trained.
+Status: G01, D01 and A01 accepted; D02 accepted with exceptions. M01 owner accepted completed evaluations with negative business validation and no forecasts; exact-head merge pending. R01 next.
 Initial objective: MBA 563 Module 8 Field Data Project, with a later optional decision-support extension.
 
 ## Business question
@@ -16,9 +16,9 @@ Approved development candidates: Zillow 5-year (primary A/B/C), FHFA 10-year (su
 | G01 | Governance baseline | Owner reviews and accepts rules and charter | Accepted; #1 closed |
 | D01 | Dataset feasibility | Compare FHFA, Zillow and Redfin official downloads, coverage, terms, property type and time span; profile actual candidate data where accessible; show at least 500 usable observations and feasible non-leaking chronological holdout, or report blocker | Accepted; #3 closed; PR #5 verified merge |
 | D02 | Data preparation | Reproducible Python load, cleaning, exact horizon labels, feature construction, source manifest and quality checks | Accepted with exceptions; #6 closed; PR #7 verified merge |
-| A01 | Exploratory analysis | Distributions, missingness, market variation, meaningful plots and interpretation | Owner accepted primary EDA and compact comparative assessment; #8; merge pending |
-| M01 | Modeling and validation | Historical benchmark, linear regression and/or decision tree regression; locked chronological test and error metrics, evidence of no label leakage | Planned |
-| R01 | Academic deliverable | Executable notebook with question, source, preparation, EDA, model performance, limitations and business interpretation; confirm full Canvas rubric with owner | Planned |
+| A01 | Exploratory analysis | Distributions, missingness, market variation, meaningful plots and interpretation | Accepted streamlined scope; #8 closed; PR #9 verified merge |
+| M01 | Modeling and validation | Historical benchmark, linear regression and/or decision tree regression; locked chronological test and error metrics, evidence of no label leakage | Owner accepted academic modeling; business NO-GO; #10; merge pending |
+| R01 | Academic deliverable | Executable notebook with question, source, preparation, EDA, model performance, limitations and business interpretation; review against owner-supplied rubric | Planned |
 | F01 | Future enhancement | Separate owner-approved phase: townhouse data, property-level evaluation and ownership/transaction costs | Deferred |
 
 ## Validation gates
@@ -42,4 +42,6 @@ Academic minimum: Python, at least 500 rows per Module 5 live-session guidance, 
 - D02 owner-run results and waiver in docs/data/D02_ACCEPTANCE.md: 35/35 fingerprint gate, cache parity, regression PASS, 48/52 feature-source checks PASS, 18/18 chronological folds PASS. Geography recalculation and full clean-kernel/local-only confirmation waived, not passed. Preserve limitations and recommend full replay before R01.
 - D02 formally accepted with documented exceptions via PR #7, b536a5bd1938d79f146eef41dfa37869fa4606dc; #6 closed. Prior pending status superseded.
 - A01 owner-approved acceptance through Step 49: detailed primary Zillow 5y EDA; compact comparative target summaries across 14 folds; detailed comparative EDA deferred. Retain predictors/observations and all validation safeguards. See docs/data/A01_ACCEPTANCE.md.
-- NEXT: approve exact A01 PR head, verify merge, close #8, initiate M01 primary Zillow 5y fixed-candidate development comparisons. No protected holdout scoring until selection is locked. Preserve all D01/D02 limitations and gates.
+- A01 formally accepted via PR #9, 01fb56f29c9af1c61e44d93ae85492fcf5463a16; #8 closed. Prior pending status superseded.
+- M01 owner acceptance: 262 development and 24 final evaluation rows, locked selections preserved, all four ML candidates negative final R² and no credible geographic ranking. No forecast. Additional diagnostics deferred; see docs/data/M01_ACCEPTANCE.md and issue #10 evidence. Academic acceptance is not deployment validation.
+- NEXT: approve exact M01 PR head, verify merge, close #10 and initiate R01 final local notebook review, summary and submission readiness. Preserve all limitations, privacy and validation safeguards.
