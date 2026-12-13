@@ -1,6 +1,6 @@
 # Project charter and checkpoint
 
-Status: G01 governance proposed; no analytical development or dataset selection accepted.
+Status: G01 accepted 2026-12-13; governance active; D01 documentary assessment completed, empirical feasibility blocked. No analytical development or dataset selection accepted.
 Initial objective: MBA 563 Module 8 Field Data Project, with a later optional decision-support extension.
 
 ## Business question
@@ -13,8 +13,8 @@ Target candidate: 100 * (value at t+10 years / value at t - 1), using consistent
 ## Deliverables and roadmap
 | ID | Work item | Acceptance criteria | State |
 |---|---|---|---|
-| G01 | Governance baseline | Owner reviews and accepts rules and charter | In review |
-| D01 | Dataset feasibility | Compare FHFA, Zillow and Redfin official downloads, coverage, terms, property type and time span; profile actual candidate data where accessible; show at least 500 usable observations and feasible non-leaking chronological holdout, or report blocker | Next, pending G01 |
+| G01 | Governance baseline | Owner reviews and accepts rules and charter | Accepted; #1 closed |
+| D01 | Dataset feasibility | Compare FHFA, Zillow and Redfin official downloads, coverage, terms, property type and time span; profile actual candidate data where accessible; show at least 500 usable observations and feasible non-leaking chronological holdout, or report blocker | Active; #3; empirical gate blocked |
 | D02 | Data preparation | Reproducible Python load, cleaning, exact horizon labels, feature construction, source manifest and quality checks | Planned |
 | A01 | Exploratory analysis | Distributions, missingness, market variation, meaningful plots and interpretation | Planned |
 | M01 | Modeling and validation | Historical benchmark, linear regression and/or decision tree regression; locked chronological test and error metrics, evidence of no label leakage | Planned |
@@ -35,6 +35,7 @@ Academic minimum: Python, at least 500 rows per Module 5 live-session guidance, 
 - data/ and outputs/: local-only by default; permitted aggregate publication requires review.
 
 ## Decision log
-- G01 (proposed): prioritize academic deliverable before property-level decision support; use public real data and a ten-year market-level research target.
+- G01 (accepted; PR #2, merge 7b8bea555124a4d80dfb061ed05a5caccd0bde8f): prioritize academic deliverable before property-level decision support; use public real data and a ten-year market-level research target.
 - Open: primary source, exact geographic universe, historical vintages, feature set and feasible split design.
-- Next action after G01 acceptance: D01 source comparison and actual feasibility assessment; no model implementation before source/design approval.
+- D01 preliminary evidence: docs/data/D01_FEASIBILITY.md. FHFA ZIP5 is a candidate only; direct workbook download failed in execution environment.
+- Next: obtain official workbook privately and profile coverage, label counts and holdout feasibility; no model implementation before source/design approval.
