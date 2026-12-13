@@ -1,0 +1,17 @@
+# Local data, outputs and configuration
+/data/
+/outputs/
+/local/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+# Python and notebooks
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.DS_Store
