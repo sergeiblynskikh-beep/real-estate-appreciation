@@ -1,0 +1,26 @@
+# Project governance — v1.0 (proposed)
+
+Effective only after owner approval and merge of G01. This repository is the source of truth for scope, decisions, validation evidence and handoffs.
+
+## Working rules
+- Owner defines objectives, approves scope changes and merge decisions; assistant researches, implements, tests and documents. The student reviews and understands all submitted work.
+- Read this file, docs/PROJECT.md and open issues at the start of each session. Work on one bounded issue at a time; use an issue ID in branch, commit and PR descriptions.
+- Preserve main as the accepted baseline. No direct writes to main except the initial empty-repository bootstrap. No force-push, branch deletion, repository setting change or auto-merge without explicit approval.
+- Standing authorization after G01 acceptance: read-only research; create/update issues and working branches; bounded implementation and validation within an approved work item; open PRs and record evidence. Do not merge until the owner approves the specific verified head SHA. New sources, target definitions, validation design, scope expansion and final acceptance require owner approval.
+- A PR must identify scope, changed files, acceptance criteria, actual checks/results, limitations and next action. Do not claim tests or downloads that were not performed. Verify the actual PR diff/head before seeking approval and verify main after merge. Close issues only after acceptance; retain branches unless separately authorized.
+- Keep governance lightweight: no production infrastructure, deployment, paid services, complex CI or dashboards for the academic phase. Changes outside the current issue go into the backlog.
+
+## Research integrity and data safety
+- Use real, lawfully accessible public data; record source URL, retrieval date, vintage, license/terms, geographic grain, property type, units, date coverage, and transformations. Public access does not imply redistribution rights.
+- This repository is public. Do not commit personal financial information, household details, private addresses, credentials, employer information, licensed raw extracts or personal purchase criteria. Do not scrape or circumvent access controls. Keep local data and secrets ignored; only publish reproducible code and permitted, non-sensitive aggregate outputs.
+- Use Python/Jupyter and course-approved algorithms. Report data quality, missingness, sample counts, exclusions and assumptions. Never fabricate observations, metrics or conclusions.
+- Define ten-year labels using exact comparable periods; keep predictors available at the historical decision date and exclude future information. Fit preprocessing on training data only. Use chronological as-of-date validation: training labels must have matured by each test prediction origin; overlapping horizons and geographic dependence must be disclosed. Do not substitute a random split when history is insufficient.
+- Compare models with a simple historical benchmark. Report holdout MAE/RMSE/R², ranking performance if feasible, coverage and uncertainty. Freeze the test set before tuning. Historical revised data may not represent real-time vintages; disclose this.
+- Distinguish geographic price indices from individual townhome values, nominal appreciation from net investment return, and predictive associations from causal effects. If the model cannot be validated credibly, report that limitation instead of implying forecast reliability.
+- Do not make purchase recommendations or guarantees from the academic model. Property-level and ownership-cost evaluation is a separate future phase.
+
+## Session commands
+- STATUS: read repository state, accepted baseline, active issue, blockers and next action.
+- NEXT: execute the next bounded task within approved scope; stop at approval gates.
+- REVIEW: inspect current changes and evidence; report gaps and the exact head for approval.
+- APPROVE: interpret only the explicit scope or PR/head authorized by the owner; never infer authorization for unrelated changes.
