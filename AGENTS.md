@@ -21,6 +21,7 @@ Effective 2026-12-13 upon owner approval and verified merge of G01 (PR #2; merge
 
 ## Session commands
 - STATUS: read repository state, accepted baseline, active issue, blockers and next action.
-- NEXT: execute the next bounded task within approved scope; stop at approval gates.
+- WRAP: at session end, verify current repository/issue/PR state; record completed work, evidence and provenance, accepted decisions, pending approvals, blockers/limitations, exact restart point and next bounded task in the active issue and checkpoint on a review branch. Verify writes and report links/head; do not auto-merge or close unfinished issues. Exclude private paths, raw datasets and personal criteria. Save notebook locally; distinguish owner-reported results from assistant-run checks.
+- NEXT: read the latest accepted checkpoint plus active issue and pending PR/handoff; reconcile any differences, resume the exact next bounded task within approved scope, and stop at approval gates. A pending documentation PR is not a new approval.
 - REVIEW: inspect current changes and evidence; report gaps and the exact head for approval.
 - APPROVE: interpret only the explicit scope or PR/head authorized by the owner; never infer authorization for unrelated changes.
