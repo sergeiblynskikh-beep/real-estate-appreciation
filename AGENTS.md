@@ -1,6 +1,6 @@
-# Project governance — v1.0 (proposed)
+# Project governance — v1.0 (active)
 
-Effective only after owner approval and merge of G01. This repository is the source of truth for scope, decisions, validation evidence and handoffs.
+Effective 2026-12-13 upon owner approval and verified merge of G01 (PR #2; merge 7b8bea555124a4d80dfb061ed05a5caccd0bde8f). This repository is the source of truth for scope, decisions, validation evidence and handoffs.
 
 ## Working rules
 - Owner defines objectives, approves scope changes and merge decisions; assistant researches, implements, tests and documents. The student reviews and understands all submitted work.
