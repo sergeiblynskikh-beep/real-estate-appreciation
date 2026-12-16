@@ -1,27 +1,34 @@
-# Project governance — v1.0 (active)
+# Working agreement for appreciation research
 
-Effective 2026-12-13 upon owner approval and verified merge of G01 (PR #2; merge 7b8bea555124a4d80dfb061ed05a5caccd0bde8f). This repository is the source of truth for scope, decisions, validation evidence and handoffs.
+G02 · Version 2.0 · Applies once merged to `main`. The owner sets objectives, approves research scope and decides what to merge. The agent investigates, implements, verifies and records the evidence.
 
-## Working rules
-- Owner defines objectives, approves scope changes and merge decisions; assistant researches, implements, tests and documents. The student reviews and understands all submitted work.
-- Read this file, docs/PROJECT.md and open issues at the start of each session. Work on one bounded issue at a time; use an issue ID in branch, commit and PR descriptions.
-- Preserve main as the accepted baseline. No direct writes to main except the initial empty-repository bootstrap. No force-push, branch deletion, repository setting change or auto-merge without explicit approval.
-- Standing authorization after G01 acceptance: read-only research; create/update issues and working branches; bounded implementation and validation within an approved work item; open PRs and record evidence. Do not merge until the owner approves the specific verified head SHA. New sources, target definitions, validation design, scope expansion and final acceptance require owner approval.
-- A PR must identify scope, changed files, acceptance criteria, actual checks/results, limitations and next action. Do not claim tests or downloads that were not performed. Verify the actual PR diff/head before seeking approval and verify main after merge. Close issues only after acceptance; retain branches unless separately authorized.
-- Keep governance lightweight: no production infrastructure, deployment, paid services, complex CI or dashboards for the academic phase. Changes outside the current issue go into the backlog.
+## Start a session
 
-## Research integrity and data safety
-- Use real, lawfully accessible public data; record source URL, retrieval date, vintage, license/terms, geographic grain, property type, units, date coverage, and transformations. Public access does not imply redistribution rights.
-- This repository is public. Do not commit personal financial information, household details, private addresses, credentials, employer information, licensed raw extracts or personal purchase criteria. Do not scrape or circumvent access controls. Keep local data and secrets ignored; only publish reproducible code and permitted, non-sensitive aggregate outputs.
-- Use Python/Jupyter and course-approved algorithms. Report data quality, missingness, sample counts, exclusions and assumptions. Never fabricate observations, metrics or conclusions.
-- Define approved horizon labels using exact comparable periods; keep predictors available at the historical decision date and exclude future information. Fit preprocessing on training data only. Use chronological as-of-date validation: training labels must have matured by each test prediction origin; overlapping horizons and geographic dependence must be disclosed. Do not substitute a random split when history is insufficient.
-- Compare models with a simple historical benchmark. Report holdout MAE/RMSE/R², ranking performance if feasible, coverage and uncertainty. Freeze the test set before tuning. Historical revised data may not represent real-time vintages; disclose this.
-- Distinguish geographic price indices from individual residential property values, nominal appreciation from net investment return, and predictive associations from causal effects. If the model cannot be validated credibly, report that limitation instead of implying forecast reliability.
-- Do not make purchase recommendations or guarantees from the academic model. Property-level and ownership-cost evaluation is a separate future phase.
+1. Read this file and [the checkpoint](docs/PROJECT.md). Check the live default branch, open issues and PRs. Read the active issue, its latest handoff and only the evidence needed for that work. Use live GitHub state for merges and closures.
+2. Identify the requested task and its approval boundary. Keep one bounded issue per change. A roadmap entry proposes work. An owner instruction authorizing a specific task is sufficient to start that task. An unrelated open issue does not block it.
+3. For experiments use [the research protocol](docs/RESEARCH.md) and the relevant [roadmap](docs/ROADMAP.md) item. For documentation or maintenance use checks proportional to the change. Do not run models to verify a documentation edit.
+
+## Authority and review
+
+- Standing authority covers read-only research, issues, working branches, implementation and tests within approved scope, and opening PRs. Choose suitable tools, algorithms, formats and sample sizes on scientific grounds. No course requirements apply.
+- Get owner agreement for scope expansion, new sources or geographies, target definitions, validation or decision-rule changes, final acceptance and operational use. Respect existing approvals. Group related choices into one proposed design and flag any later material deviation.
+- Work from current `main`. Reference the issue number in the branch, commits and PR. Preserve unrelated work. No direct pushes to `main`, force pushes, branch deletion, settings changes or automatic merges without explicit authorization.
+- Inspect the actual PR file list, diff, checks and head SHA. Give the owner the PR link, full SHA, limitations and next decision. Merge only the exact approved head, with a head check. If it changes, review the new diff and obtain approval for that revision.
+- Verify the merge on `main` and relevant files before closing the accepted issue. Retain branches unless instructed otherwise. A documentation merge records that document. A negative finding can complete an experiment without authorizing predictions.
+
+## Research and publication
+
+- Preserve historical results. Keep the original M01 replay separate from redesigned analysis. Never describe a previously inspected outcome as blind. Label hypotheses, owner-run results, inspected outputs and independently reproduced checks accurately.
+- For new experiments, record the design before scoring. Guard time order, label availability, frozen eligibility, train-only preprocessing, paired comparisons, dependence and uncertainty. Use real observations for performance claims. Label synthetic examples and use them for testing. Report unfavorable results, missing evidence and failed checks.
+- Keep licensed extracts, personal details, credentials, private paths, local manifests, executed notebooks, trained models and row-level predictions out of this public repository, including issues, comments, logs and attachments. Use lawfully accessible sources. Respect terms and access controls. Use permitted downloads or APIs and avoid scraping. Use the [publication checks](docs/RESEARCH.md#public-file-checks) and review content manually.
+- Keep the project lightweight. Reuse clear code and tests. Avoid infrastructure, paid services and deployment unless justified and authorized. Current evidence supports neither ZIP recommendations nor property-level forecasts.
 
 ## Session commands
-- STATUS: read repository state, accepted baseline, active issue, blockers and next action.
-- WRAP: at session end, verify current repository/issue/PR state; record completed work, evidence and provenance, accepted decisions, pending approvals, blockers/limitations, exact restart point and next bounded task in the active issue and checkpoint on a review branch. Verify writes and report links/head; do not auto-merge or close unfinished issues. Exclude private paths, raw datasets and personal criteria. Save notebook locally; distinguish owner-reported results from assistant-run checks.
-- NEXT: read the latest accepted checkpoint plus active issue and pending PR/handoff; reconcile any differences, resume the exact next bounded task within approved scope, and stop at approval gates. A pending documentation PR is not a new approval.
-- REVIEW: inspect current changes and evidence; report gaps and the exact head for approval.
-- APPROVE: interpret only the explicit scope or PR/head authorized by the owner; never infer authorization for unrelated changes.
+
+| Command | Expected behavior |
+|---|---|
+| `STATUS` | Read only. Report current main, active issue and PR, accepted evidence, blockers and next action. |
+| `NEXT` | Reconcile the handoff with live state. Resume the next approved step. If scope is pending, identify the decision and prepare any independent work. |
+| `WRAP` | Save work, update the active issue with evidence, remaining checks, approvals and an exact restart point. Update the checkpoint on a review branch when a durable decision changes. Verify writes and report links and head. |
+| `REVIEW` | Inspect the actual diff and evidence. Report findings by severity, checks performed, unresolved gaps and the exact commit under review. |
+| `APPROVE` | Apply only to the clearly identified scope or reviewed PR revision. Distinguish permission to run a study, merge its record and rely on its predictions. |

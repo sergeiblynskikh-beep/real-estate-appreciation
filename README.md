@@ -1,11 +1,24 @@
-# Real Estate Appreciation
+# Real estate appreciation in the Twin Cities
 
-A Python-based research project exploring whether historical US residential housing data can support estimates of ten-year market appreciation. The initial deliverable is an MBA 563 field data project; later property-level decision support is outside the initial scope.
+Can we identify which Twin Cities ZIP codes will appreciate faster than the surrounding market over five years? The research evaluates **ZIP ranking** and **absolute price growth** separately.
 
-This is exploratory research, not a property appraisal, investment recommendation, or guarantee of future returns.
+**Current verdict — NO-GO for forecasting and market selection.** In the matched 2020–2025 Zillow test, linear regression had a mean absolute error of 21.685 percentage points versus 11.439 for the historical mean. Its top fifth of ZIPs underperformed the eligible market by 0.917 points. See the [full results and limitations](docs/data/M01_ACCEPTANCE.md).
 
-## Research roadmap
+## Where to start
 
-The [independent review and proposed research roadmap](docs/ROADMAP.md) outlines eight steps for testing whether ZIP codes can be ranked by five-year appreciation relative to the Twin Cities market. The first proposed experiment reproduces the existing results and separates market-wide error from local ranking error.
+| Goal | Read |
+|---|---|
+| Find the current decision and next task | [Project checkpoint](docs/PROJECT.md) |
+| Understand the proposed five-year study | [Research roadmap, E01–E08](docs/ROADMAP.md) |
+| Design or reproduce an experiment | [Research protocol](docs/RESEARCH.md) and [experiment template](.github/ISSUE_TEMPLATE/experiment.md) |
+| Contribute or resume an agent session | [Working agreement](AGENTS.md) |
 
-See the [project charter](docs/PROJECT.md) for the academic scope and [M01 results](docs/data/M01_ACCEPTANCE.md) for the current evidence. The evaluated models remain unsuitable for forecasting or ZIP selection.
+The first proposed experiment, **E01**, replays the original evaluation and separates the error shared across the market from errors in individual ZIPs. The longer FHFA history and market-relative models are later experiments.
+
+## Working locally
+
+This public repository contains the research record and workflow. The original notebook, source extracts and run outputs are private. Cloning the repository alone cannot reproduce the original metrics. No software installation is needed to review the evidence.
+
+Use `local/` for private notebooks, manifests and configuration, `data/` for frozen inputs and working datasets, and `outputs/` for run artifacts. Keep the original directory layout intact when replaying a frozen study. See [local setup and publication checks](docs/RESEARCH.md#local-setup).
+
+The indices measure nominal market appreciation. An individual home's resale value and net return after costs require separate evidence. This research provides no investment recommendation or guarantee of returns.
