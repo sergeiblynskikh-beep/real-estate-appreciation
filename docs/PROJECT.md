@@ -21,6 +21,10 @@ Approved development candidates: Zillow 5-year (primary A/B/C), FHFA 10-year (su
 | R01 | Academic deliverable | Executable notebook with question, source, preparation, EDA, model performance, limitations and business interpretation; review against owner-supplied rubric | Planned |
 | F01 | Future enhancement | Separate owner-approved phase: townhouse data, property-level evaluation and ownership/transaction costs | Deferred |
 
+### Proposed research extension
+
+The [post-academic research roadmap](ROADMAP.md) describes E01–E08, beginning with a reproducibility check and an analysis of regional and ZIP-level prediction errors. The roadmap is a proposal. The existing academic scope, validation protocol and M01 findings remain in effect. Research implementation requires separate owner approval.
+
 ## Validation gates
 D01 is a go/no-go gate: verify actual date ranges and geographic coverage, exact horizon outcomes, sample size after filtering, and sufficient temporal development/test origins (not assumed independent). At origin T, training outcome dates must be no later than T; do not use outcomes from later dates even if training feature dates precede T. Use strict prior-year outcome buffer; do not change approved horizon without review. See docs/data/D01_VALIDATION.md for accepted protocol, narrow temporal coverage and retrospective-vintage limitations.
 
