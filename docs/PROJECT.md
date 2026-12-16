@@ -26,10 +26,10 @@ The [E01–E08 roadmap](ROADMAP.md) addresses the initial area study. It tests f
 
 | Track | State | Next action |
 |---|---|---|
-| Research | E01 accepted; [E02 benchmark evidence](data/E02_BENCHMARKS.md) complete, proposed acceptance of negative predictive result. | Review E02 acceptance PR, then approve E03 scope separately. |
+| Research | E01 and E02 accepted; [E03 local-model evidence](data/E03_SIGNAL.md) complete, proposed acceptance of negative predictive result. | Review E03 acceptance PR, then approve E04 and/or F01 scope separately. |
 | Original analysis | M01 accepted and merged in [#11](https://github.com/sergeiblynskikh-beep/real-estate-appreciation/pull/11). The 2025 endpoints have been examined. | Preserve the reproduced results as the reference for later experiments. |
 | Submission follow-up | [R01 / #12](https://github.com/sergeiblynskikh-beep/real-estate-appreciation/issues/12) is separate. | Use its issue for any requested submission work. It imposes no research prerequisites. |
-| F01 · Townhomes | Part of the end goal. Implementation proposed. | Propose an early data availability check alongside E03, before investing further in ZIP research. Determine whether dated townhome sales, unit characteristics and association records can support the comparison. |
+| F01 · Townhomes | Part of the end goal. Implementation proposed. | Propose an early data availability check before investing further in ZIP research. Determine whether dated townhome sales, unit characteristics and association records can support the comparison. |
 
 **For a new session** check [open issues](https://github.com/sergeiblynskikh-beep/real-estate-appreciation/issues?q=is%3Aissue+is%3Aopen) and [pull requests](https://github.com/sergeiblynskikh-beep/real-estate-appreciation/pulls) for live state. Read the last handoff in the relevant issue. Earlier “pending” statements in historical evidence are snapshots. Use the merged decisions below for their disposition.
 
@@ -47,7 +47,7 @@ The [E01–E08 roadmap](ROADMAP.md) addresses the initial area study. It tests f
 |---|---|
 | E01 · Replay | Reproduced; market bias dominant for primary final model but not all models. See [evidence](data/E01_REPLAY.md). |
 | E02 · History and benchmarks | Longer history reduces absolute regression error versus truncated history, but worsens ranking; one-year momentum leads fixed ranking rules without passing every gate. [Evidence](data/E02_BENCHMARKS.md). |
-| E03 · Relative performance | Does a model trained on local differences outperform those rules across distinct periods? |
+| E03 · Relative performance | Centered OLS and fixed ridge reduce local error relative to raw OLS but fail ranking and all incremental screens; fixed momentum remains stronger across temporal and spatial checks. [Evidence](data/E03_SIGNAL.md). |
 | E04–E06 · Robustness | Does any signal transfer across measures and markets or improve with additional features? |
 | E07 · Absolute growth | Does forecasting the regional component separately improve absolute error and uncertainty estimates? |
 | E08 · Independent evidence | Does a locked procedure survive independent replication and prospective evaluation? |
@@ -67,6 +67,7 @@ Follow the [research protocol](RESEARCH.md) and the decision gates in the roadma
 | Roadmap | Independent review published, implementation proposed | [#14](https://github.com/sergeiblynskikh-beep/real-estate-appreciation/pull/14) |
 | G02 | [Research working agreement](../AGENTS.md) and experiment workflow adopted | [#16](https://github.com/sergeiblynskikh-beep/real-estate-appreciation/pull/16) |
 | E01 | [Replay and diagnostic evidence](data/E01_REPLAY.md), accepted; practical use remains NO-GO | [#20](https://github.com/sergeiblynskikh-beep/real-estate-appreciation/pull/20) |
-| E02 | [History and benchmarks](data/E02_BENCHMARKS.md), proposed acceptance; zero predictive screen passes | [#21](https://github.com/sergeiblynskikh-beep/real-estate-appreciation/issues/21) |
+| E02 | [History and benchmarks](data/E02_BENCHMARKS.md), accepted; zero predictive screen passes | [#22](https://github.com/sergeiblynskikh-beep/real-estate-appreciation/pull/22) |
+| E03 | [Direct local modeling](data/E03_SIGNAL.md), proposed acceptance; stop tuning existing seven-feature fitted architecture, no operational promotion | [#23](https://github.com/sergeiblynskikh-beep/real-estate-appreciation/issues/23) |
 
 Update this checkpoint when the accepted evidence, decision or next work changes. Link a new aggregate result in the same PR. Use the issue for day-to-day progress and the verified merge link after acceptance.
