@@ -170,7 +170,14 @@ def self_test():
     ss=pd.DataFrame({'year':np.repeat(np.arange(1995,2005),2),'zip_code':np.tile(['55001','55002'],10),
                      'selection_weight':np.tile([1.,0.],10)})
     require(np.allclose(selection_dispersion(ss,['55001','55002'],5),[0,0],atol=1e-9),'Selection block test')
-    print('Synthetic tests: fixed quadrant boundaries, subset reselection, mature-only incumbent, selection frequency blocks PASS')
+    # GroupBy.observed is a pandas boolean option, not the observed column.
+    coverage=pd.DataFrame({'mode':['main','main'],'sample':['native','native'],
+                           'quadrant':['NE','NE'],'design':['holdout','holdout'],
+                           'origin':[2020,2020],'observed':[21,21]})
+    counts=coverage.groupby(['mode','sample','quadrant','design','origin'])['observed'].agg(['min','max']).reset_index()
+    require(len(counts)==1 and counts['min'].iloc[0]==21 and counts['max'].iloc[0]==21,
+            'Observed coverage aggregation')
+    print('Synthetic tests: fixed quadrant boundaries, subset reselection, mature-only incumbent, selection frequency blocks, observed coverage aggregation PASS')
 
 
 def main(panel_run,benchmark_run,history_run,local_run):
@@ -284,7 +291,7 @@ def main(panel_run,benchmark_run,history_run,local_run):
         spatial.append(mm)
     spatial=pd.DataFrame(spatial)
     schedule=pd.DataFrame(schedules)
-    counts=spatial.groupby(['mode','sample','quadrant','design','origin']).observed.agg(['min','max']).reset_index()
+    counts=spatial.groupby(['mode','sample','quadrant','design','origin'])['observed'].agg(['min','max']).reset_index()
     require(counts['min'].eq(counts['max']).all(),'Spatial observed counts differ by method')
     schedule=schedule.merge(counts.drop(columns='max').rename(columns={'min':'observed'}),
                             on=['mode','sample','quadrant','design','origin'],how='left',validate='one_to_one')
