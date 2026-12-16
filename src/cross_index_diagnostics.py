@@ -1,5 +1,7 @@
 """E04.5: reconcile cross-index scores, apply temporal gates and thin fit controls.
 Private run inputs/outputs only; no downloads, tuning or operational forecasts.
+From the same working directory as E04.1–4, supply --cross-run alone to
+reuse the three input paths recorded in that run. Explicit paths still work.
 """
 import argparse
 import json
@@ -14,8 +16,8 @@ import pandas as pd
 from panel import KEYS, require
 from benchmarks import RANK_RULES, digest, verify_stage, target_table, mature_labels, select_weights
 from cross_index import (SOURCES, MODES, TIERS, ZILLOW_FILE, PAIR_KEYS, zillow_panel,
-    roster, intersect, restrict, evaluate_transfer, mask_labels, values_for_rules)
-from local_models import load_inputs, MODELS, center_features, training_table, fit_three, score_frame, local_metrics
+    roster, intersect, restrict, evaluate_transfer, mask_labels, values_for_rules, realized_agreement, constant)
+from local_models import load_inputs, center_features, training_table, fit_three, score_frame, local_metrics
 from diagnostics import block_interval, window_rows, paired_candidates
 from spatial_validation import selection_dispersion
 
@@ -23,6 +25,22 @@ GROUP=['tier','mode','sample','predictor_source','outcome_source','evaluation','
 SCORE_GROUP=['tier','mode','sample','source','method']
 BLOCKS=(5,7,10)
 TOL=1e-10
+
+
+def prior_paths(cross_run):
+    """Read only the input arguments. Never execute a recorded command."""
+    meta=json.loads((cross_run/'metadata_PRIVATE.json').read_text(encoding='utf-8'))
+    require(meta.get('experiment')=='E04.1-4','Expected E04.1–4 metadata')
+    cmd=meta.get('command')
+    require(isinstance(cmd,list) and cmd and all(isinstance(s,str) for s in cmd),
+            'Missing command. Supply all three E02 directories explicitly.')
+    parser=argparse.ArgumentParser(add_help=False,allow_abbrev=False)
+    for name in ('panel-run','benchmark-run','history-run'):
+        parser.add_argument('--'+name,required=True,type=Path,action='append')
+    args=parser.parse_args(cmd[1:])
+    paths=(args.panel_run,args.benchmark_run,args.history_run)
+    require(all(len(p)==1 for p in paths),'Ambiguous E02 paths')
+    return tuple(p[0].resolve() for p in paths)
 
 
 def rates_from_fred(raw):
@@ -39,8 +57,10 @@ def rates_from_fred(raw):
     return (a-prev).dropna()
 
 
-def reconcile_metrics(new,old):
-    key=GROUP+['origin']
+def reconcile_metrics(new,old,key=None):
+    if key is None:
+        key=GROUP+['origin']
+    require(set(new.columns)==set(old.columns),'Metric column mismatch')
     require(not new.duplicated(key).any() and not old.duplicated(key).any(),'Duplicate metric keys')
     chk=new.merge(old,on=key,how='outer',suffixes=('_new','_old'),indicator=True,validate='one_to_one')
     require(chk._merge.eq('both').all(),'Metric group mismatch')
@@ -112,6 +132,9 @@ def main(panel_run,benchmark_run,history_run,cross_run):
     fp=cross_run/'E04_fixed_scores_PRIVATE.csv'
     require(digest(fp)==meta['scores_sha256'],'E04 score ledger changed')
     expected[fp]=meta['scores_sha256']
+    names={f'{tier}_{mode}_{sample}_{src}_roster_PRIVATE.csv'
+           for tier in TIERS for mode in MODES for sample in ('native','common','common_timing') for src in SOURCES}
+    require(set(meta['roster_hashes'])==names,'Incomplete E04 roster manifest')
     for name,sha in meta['roster_hashes'].items():
         p=cross_run/name; require(digest(p)==sha,'E04 roster changed'); expected[p]=sha
     stage=panel_run/'frozen'
@@ -143,13 +166,23 @@ def main(panel_run,benchmark_run,history_run,cross_run):
     labels={k:target_table(panels[k[3]],r) for k,r in rosters.items()}
     s=pd.read_csv(fp,dtype={'zip_code':str},float_precision='round_trip')
     require(len(s)==289064 and not s.duplicated(SCORE_GROUP+PAIR_KEYS).any(),'E04 score count/keys')
-    rows=[]; count=0
+    rows=[]; count=0; agreements=[]; overlaps=[]
     for (tier,mode,sample,t),f in s.groupby(['tier','mode','sample','year']):
         common=sample!='native'
         both=None
         if common:
             a=[labels[(tier,mode,sample,o)] for o in SOURCES]
-            both=intersect(*(y.loc[y.year.eq(t)&y.label_available] for y in a))
+            observed=[y.loc[y.year.eq(t)] for y in a]
+            both=intersect(*(y.loc[y.label_available] for y in observed))
+            agreements.append(dict(tier=tier,mode=mode,sample=sample,**realized_agreement(*observed)))
+            for method,g in f.groupby('method'):
+                if g.source.nunique()!=2:
+                    continue  # Shrinkage requires ten mature years for each predictor.
+                x,y=[g.loc[g.source.eq(o)].set_index('zip_code').sort_index() for o in SOURCES]
+                require(x.index.equals(y.index) and x.k.iloc[0]==y.k.iloc[0],'Unmatched score overlap')
+                rho=np.nan if constant(x.score) or constant(y.score) else x.score.rank().corr(y.score.rank())
+                overlaps.append(dict(tier=tier,mode=mode,sample=sample,origin=t,method=method,
+                    score_spearman=rho,score_top_overlap_pct=100*np.minimum(x.selection_weight,y.selection_weight).sum()/x.k.iloc[0]))
         for (src,method),g in f.groupby(['source','method']):
             rr=rosters[(tier,mode,sample,src)]
             test=rr.loc[rr.year.eq(t)]
@@ -172,11 +205,17 @@ def main(panel_run,benchmark_run,history_run,cross_run):
     metrics=pd.DataFrame(rows)
     require(count==2105 and len(metrics)==5510,'Reconciliation counts')
     checks=reconcile_metrics(metrics,pd.read_csv(cross_run/'E04_metrics.csv',float_precision='round_trip'))
+    agreement=pd.DataFrame(agreements)
+    overlap=pd.DataFrame(overlaps)
+    keys=['tier','mode','sample','origin']
+    agreement_checks=reconcile_metrics(agreement,pd.read_csv(cross_run/'E04_realized_agreement.csv'),keys)
+    overlap_checks=reconcile_metrics(overlap,pd.read_csv(cross_run/'E04_score_overlap.csv'),keys+['method'])
     metrics['rate_change_1y']=[rate.get(t-(mode=='lag1'),np.nan) for t,mode in zip(metrics.origin,metrics['mode'])]
     out=Path(tempfile.mkdtemp(prefix='E04_diagnostics_')).resolve()
     print('Private run directory:',out,flush=True)
     print('Reconciled fixed score groups:',count,'; evaluation groups:',len(metrics),'; metric field comparisons:',checks,flush=True)
     print('FRED rate parity: PASS',flush=True)
+    print('Reconciled realized agreement and score overlap fields:',agreement_checks,overlap_checks,flush=True)
 
     # One score-dispersion calculation per predictor population; outcome directions reuse it.
     dispersion={}
@@ -267,7 +306,6 @@ def main(panel_run,benchmark_run,history_run,cross_run):
         f=f.sort_values('origin'); ax.plot(f.origin,f.lift,marker='o',label=f'{src} -> {oc}')
     ax.axhline(0,color='gray'); ax.set(xlabel='Origin',ylabel='Lift (pp)',title='E04 fixed momentum — paired source rosters')
     ax.legend(); fig.tight_layout(); fig.savefig(out/'E04_momentum_lift.png',dpi=150); plt.close(fig)
-    agreement=pd.read_csv(cross_run/'E04_realized_agreement.csv')
     a=agreement.loc[agreement.tier.eq('momentum')&agreement['mode'].eq('main')&agreement['sample'].eq('common')].sort_values('origin')
     fig,ax=plt.subplots(figsize=(12,5)); ax.plot(a.origin,a.realized_top_overlap_pct,marker='o')
     ax.set(xlabel='Origin',ylabel='Fractional top-fifth overlap (%)',ylim=(0,100),title='Realized FHFA vs Zillow appreciation overlap')
@@ -287,6 +325,13 @@ def main(panel_run,benchmark_run,history_run,cross_run):
                      f.evaluation.eq('available')&f.method.eq('momentum_1y')]
     print('\nMAIN COMMON — MOMENTUM GATES')
     print(momentum(gates)[cols].round(3).to_string(index=False))
+    print('\nMAIN COMMON — MOMENTUM, BOTH OUTCOMES OBSERVED (FROZEN SELECTIONS)')
+    print(gates.loc[gates.tier.eq('momentum')&gates['sample'].eq('common')&gates['mode'].eq('main')&
+                    gates.evaluation.eq('both_observed')&gates.method.eq('momentum_1y'),cols].round(3).to_string(index=False))
+    print('\nCOMMON — MOMENTUM PREDICTOR AGREEMENT')
+    print(overlap.loc[overlap.tier.eq('momentum')&overlap.method.eq('momentum_1y')].groupby(['mode','sample']).agg(
+        origins=('origin','size'),mean_rank=('score_spearman','mean'),
+        mean_top_overlap_pct=('score_top_overlap_pct','mean')).round(3).to_string())
     print('\nMAIN NATIVE — MOMENTUM GATES')
     print(momentum(gates,'native')[cols].round(3).to_string(index=False))
     print('\nCOMMON TIMING — MOMENTUM GATES')
@@ -316,5 +361,8 @@ if __name__=='__main__':
     for name in ('panel-run','benchmark-run','history-run','cross-run'): ap.add_argument('--'+name,type=Path)
     a=ap.parse_args(); self_test()
     if not a.self_test:
-        if not all([a.panel_run,a.benchmark_run,a.history_run,a.cross_run]): ap.error('Four run directories required')
-        main(a.panel_run.resolve(),a.benchmark_run.resolve(),a.history_run.resolve(),a.cross_run.resolve())
+        if not a.cross_run: ap.error('--cross-run required')
+        paths=(a.panel_run,a.benchmark_run,a.history_run)
+        if any(paths) and not all(paths): ap.error('Supply all three E02 directories or none')
+        if not any(paths): paths=prior_paths(a.cross_run)
+        main(*(p.resolve() for p in paths),a.cross_run.resolve())
