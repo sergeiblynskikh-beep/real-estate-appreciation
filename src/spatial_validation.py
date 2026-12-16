@@ -30,7 +30,7 @@ RULES=tuple(x for x in RANK_RULES if x!='zero_excess')
 def split_quadrants(geo):
     lat,lon=geo.latitude.median(),geo.longitude.median()
     q=geo[['zip_code']].copy()
-    q['quadrant']=np.where(geo.latitude>=lat,'N','S')+np.where(geo.longitude>=lon,'E','W')
+    q['quadrant']=np.char.add(np.where(geo.latitude>=lat,'N','S'),np.where(geo.longitude>=lon,'E','W'))
     require(not q.zip_code.duplicated().any(),'Duplicate geography')
     return q, float(lat), float(lon)
 
