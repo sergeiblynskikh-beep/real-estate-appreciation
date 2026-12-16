@@ -66,7 +66,6 @@ Follow the [research protocol](RESEARCH.md) and the decision gates in the roadma
 | M01 | [Modeling evidence accepted, practical use declined](data/M01_ACCEPTANCE.md) | [#11](https://github.com/sergeiblynskikh-beep/real-estate-appreciation/pull/11) |
 | Roadmap | Independent review published, implementation proposed | [#14](https://github.com/sergeiblynskikh-beep/real-estate-appreciation/pull/14) |
 | G02 | [Research working agreement](../AGENTS.md) and experiment workflow adopted | [#16](https://github.com/sergeiblynskikh-beep/real-estate-appreciation/pull/16) |
-
 | E01 | [Replay and diagnostic evidence](data/E01_REPLAY.md), proposed acceptance; practical use remains NO-GO | [#19](https://github.com/sergeiblynskikh-beep/real-estate-appreciation/issues/19) |
 
 Update this checkpoint when the accepted evidence, decision or next work changes. Link a new aggregate result in the same PR. Use the issue for day-to-day progress and the verified merge link after acceptance.
