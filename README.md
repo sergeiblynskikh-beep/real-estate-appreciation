@@ -1,6 +1,8 @@
 # Real estate appreciation in the Twin Cities
 
-Can we identify which Twin Cities ZIP codes will appreciate faster than the surrounding market over five years? The research evaluates **ZIP ranking** and **absolute price growth** separately.
+Which Twin Cities areas and individual townhomes offer the strongest appreciation potential over the next **five to ten years**, given a realistic purchase price, information available today and explicit assumptions?
+
+The aim is a private shortlist that explains which homes stand out, what could change the ranking and how much confidence the evidence supports. The first research question is whether ZIP-level growth can be ranked reliably over five years. A promising area still needs a separate check against comparable townhome sales and the specific unit's price.
 
 **Current verdict — NO-GO for forecasting and market selection.** In the matched 2020–2025 Zillow test, linear regression had a mean absolute error of 21.685 percentage points versus 11.439 for the historical mean. Its top fifth of ZIPs underperformed the eligible market by 0.917 points. See the [full results and limitations](docs/data/M01_ACCEPTANCE.md).
 
@@ -9,7 +11,8 @@ Can we identify which Twin Cities ZIP codes will appreciate faster than the surr
 | Goal | Read |
 |---|---|
 | Find the current decision and next task | [Project checkpoint](docs/PROJECT.md) |
-| Understand the proposed five-year study | [Research roadmap, E01–E08](docs/ROADMAP.md) |
+| Define the area and townhome decision | [Selection objective](docs/PROJECT.md#selection-objective) |
+| Understand the initial five-year area study | [Research roadmap, E01–E08](docs/ROADMAP.md) |
 | Design or reproduce an experiment | [Research protocol](docs/RESEARCH.md) and [experiment template](.github/ISSUE_TEMPLATE/experiment.md) |
 | Contribute or resume an agent session | [Working agreement](AGENTS.md) |
 

@@ -1,17 +1,35 @@
 # Project charter and checkpoint
 
+## Selection objective
+
+**Identify the area and individual townhome with the strongest defensible appreciation potential among feasible choices over a five- to ten-year holding period.** Compare candidate homes across areas. Keep alternative areas in contention when an unusually favorable purchase price or better comparable sales could change the result.
+
+| Decision | Evidence to test |
+|---|---|
+| Which areas merit a closer look? | Start with relative ZIP growth. Check whether the pattern holds for townhome sales in the relevant neighborhoods and developments. Test supply, demand, planned construction and access changes using only information known at the decision date. |
+| Which development and unit offer the best opportunity? | Compare recent similar closed sales, starting within the development. Account for size, layout, end versus interior position, garage, condition, improvements and association obligations. Test whether any advantage is already reflected in the price. |
+| How much would the conclusion change at another offer price? | Estimate current comparable value independently of asking price. Show the offer price at which a competing home becomes more attractive, holding the resale assumptions fixed. |
+
+### Proposed comparison
+
+For each horizon `h` of five and ten years, compare **cumulative nominal price gain** as `100 × (estimated resale value at h / assumed purchase price − 1)`. Use the same horizon across homes and show dollar gain alongside the percentage. Report expected market appreciation from today's estimated comparable value separately so that a discount at purchase is visible. Keep ownership costs, financing, improvements and net proceeds in a separate comparison. Flag association fees, reserves and special assessments as potential resale and cost risks without counting the same effect twice.
+
+Use dated facts, explicitly identified assumptions and downside, base and upside scenarios. Include relevant public plans only at the status known on that date. Give the base case priority unless defensible probabilities support an expected value. Do not simply double a five-year forecast. Evaluate the ten-year horizon independently and label unsupported projections as scenarios.
+
+The eventual **private shortlist** should show each home's area, comparable sales and their dates, assumed offer, appreciation ranges at both horizons, downside, uncertainties and what would change the order. Explain when the horizons disagree. Report a tie or insufficient evidence if plausible assumptions reverse the ranking. Keep addresses, personal eligibility filters and individual estimates private.
+
 ## Current decision
 
-**NO-GO for forecasts or ZIP selection.** The accepted study established that the evaluated methods failed to demonstrate predictive reliability. Whether a different design can identify persistent local outperformance remains an open question.
+**NO-GO for forecasts, ZIP selection or individual townhome recommendations.** The accepted study established that the evaluated methods failed to demonstrate predictive reliability. Whether a different design can identify persistent local outperformance remains an open question.
 
-The research objective is to test five-year ZIP appreciation relative to the eligible Twin Cities market, with a separate evaluation of absolute growth. The [roadmap](ROADMAP.md) describes a proposed research design. Its source choices, thresholds and experiments remain proposals until approved.
+The [E01–E08 roadmap](ROADMAP.md) addresses the initial area study. It tests five-year ZIP appreciation relative to the eligible Twin Cities market and evaluates absolute growth separately. The selection objective above defines the broader outcome. Proposed metrics, data sources and experiments still require approval before execution.
 
 | Track | State | Next action |
 |---|---|---|
 | Research | E01 proposed. No research run authorized by publishing the roadmap or updating governance. | Agree on E01 scope, locate the frozen private inputs and verify them before replay. |
 | Original analysis | M01 accepted and merged in [#11](https://github.com/sergeiblynskikh-beep/real-estate-appreciation/pull/11). The 2025 endpoints have been examined. | Preserve the results as the reference for E01. |
 | Submission follow-up | [R01 / #12](https://github.com/sergeiblynskikh-beep/real-estate-appreciation/issues/12) is separate. | Use its issue for any requested submission work. It imposes no research prerequisites. |
-| Individual properties and ownership costs | F01 deferred. | Separate scope and evidence would be needed. |
+| F01 · Townhomes | Part of the end goal. Implementation proposed. | Propose an early data availability check alongside E01, before investing in a longer ZIP study. Determine whether dated townhome sales, unit characteristics and association records can support the comparison. |
 
 **For a new session** check [open issues](https://github.com/sergeiblynskikh-beep/real-estate-appreciation/issues?q=is%3Aissue+is%3Aopen) and [pull requests](https://github.com/sergeiblynskikh-beep/real-estate-appreciation/pulls) for live state. Read the last handoff in the relevant issue. Earlier “pending” statements in historical evidence are snapshots. Use the merged decisions below for their disposition.
 
@@ -33,6 +51,7 @@ The research objective is to test five-year ZIP appreciation relative to the eli
 | E04–E06 · Robustness | Does any signal transfer across measures and markets or improve with additional features? |
 | E07 · Absolute growth | Does forecasting the regional component separately improve absolute error and uncertainty estimates? |
 | E08 · Independent evidence | Does a locked procedure survive independent replication and prospective evaluation? |
+| F01 · Townhome selection | On held-out townhome resales, does the proposed comparison improve on simple comparable-sales and area-only estimates at each horizon? Check repeated units, renovations, missing resales and performance in unseen developments. |
 
 Follow the [research protocol](RESEARCH.md) and the decision gates in the roadmap. An unsuccessful test may end a line of research. Prioritize evidence over completing every item. Use the original model settings for the E01 parity check. Choose later methods on their scientific merits.
 
@@ -46,6 +65,6 @@ Follow the [research protocol](RESEARCH.md) and the decision gates in the roadma
 | A01 | [Primary exploration and compact comparisons accepted](data/A01_ACCEPTANCE.md) | [#9](https://github.com/sergeiblynskikh-beep/real-estate-appreciation/pull/9) |
 | M01 | [Modeling evidence accepted, practical use declined](data/M01_ACCEPTANCE.md) | [#11](https://github.com/sergeiblynskikh-beep/real-estate-appreciation/pull/11) |
 | Roadmap | Independent review published, implementation proposed | [#14](https://github.com/sergeiblynskikh-beep/real-estate-appreciation/pull/14) |
-| G02 | [Research working agreement](../AGENTS.md) and experiment workflow, effective on merge | [#15](https://github.com/sergeiblynskikh-beep/real-estate-appreciation/issues/15) |
+| G02 | [Research working agreement](../AGENTS.md) and experiment workflow adopted | [#16](https://github.com/sergeiblynskikh-beep/real-estate-appreciation/pull/16) |
 
 Update this checkpoint when the accepted evidence, decision or next work changes. Link a new aggregate result in the same PR. Use the issue for day-to-day progress and the verified merge link after acceptance.
