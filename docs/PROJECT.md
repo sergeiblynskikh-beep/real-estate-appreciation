@@ -26,10 +26,10 @@ The [E01–E08 roadmap](ROADMAP.md) addresses the initial area study. It tests f
 
 | Track | State | Next action |
 |---|---|---|
-| Research | E01–E03 accepted. [E04 cross-index tests](data/E04_TRANSFER.md) are complete under [#25](https://github.com/sergeiblynskikh-beep/real-estate-appreciation/issues/25). | Review E04 for acceptance. Prioritize a separate F01 feasibility decision. |
+| Research | E01–E04 accepted. No operational use. | Review the [F01 feasibility audit](data/F01_FEASIBILITY.md). |
 | Original analysis | M01 accepted and merged in [#11](https://github.com/sergeiblynskikh-beep/real-estate-appreciation/pull/11). The 2025 endpoints have been examined. | Preserve the reproduced results as the reference for later experiments. |
 | Submission follow-up | [R01 / #12](https://github.com/sergeiblynskikh-beep/real-estate-appreciation/issues/12) is separate. | Use its issue for any requested submission work. It imposes no research prerequisites. |
-| F01 · Townhomes | Part of the end goal. Implementation proposed. | Propose an early data availability check before investing further in ZIP research. Determine whether dated townhome sales, unit characteristics and association records can support the comparison. |
+| F01 · Townhomes | Public records support manual checks and screening for possible comparables. Repeat-sale history remains incomplete. | Decide whether to pursue a historical transaction file with final parcel IDs and sale qualification. |
 
 **For a new session** check [open issues](https://github.com/sergeiblynskikh-beep/real-estate-appreciation/issues?q=is%3Aissue+is%3Aopen) and [pull requests](https://github.com/sergeiblynskikh-beep/real-estate-appreciation/pulls) for live state. Read the last handoff in the relevant issue. Earlier “pending” statements in historical evidence are snapshots. Use the merged decisions below for their disposition.
 
@@ -70,6 +70,7 @@ Follow the [research protocol](RESEARCH.md) and the decision gates in the roadma
 | E01 | [Replay and diagnostic evidence](data/E01_REPLAY.md), accepted; practical use remains NO-GO | [#20](https://github.com/sergeiblynskikh-beep/real-estate-appreciation/pull/20) |
 | E02 | [History and benchmarks](data/E02_BENCHMARKS.md), accepted; zero predictive screen passes | [#22](https://github.com/sergeiblynskikh-beep/real-estate-appreciation/pull/22) |
 | E03 | [Direct local modeling](data/E03_SIGNAL.md) accepted. Stop tuning the seven-feature fitted models. Operational use remains NO-GO. | [#24](https://github.com/sergeiblynskikh-beep/real-estate-appreciation/pull/24) |
-| E04 | [Cross-index transfer](data/E04_TRANSFER.md), proposed acceptance of retrospective evidence. No operational use. | [#25](https://github.com/sergeiblynskikh-beep/real-estate-appreciation/issues/25) |
+| E04 | [Cross-index evidence](data/E04_TRANSFER.md) accepted. No operational use. | [#28](https://github.com/sergeiblynskikh-beep/real-estate-appreciation/pull/28) |
+| F01 | [Townhome feasibility](data/F01_FEASIBILITY.md) proposed for acceptance. | [#29](https://github.com/sergeiblynskikh-beep/real-estate-appreciation/issues/29) |
 
 Update this checkpoint when the accepted evidence, decision or next work changes. Link a new aggregate result in the same PR. Use the issue for day-to-day progress and the verified merge link after acceptance.
