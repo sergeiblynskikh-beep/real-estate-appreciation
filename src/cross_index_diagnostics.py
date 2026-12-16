@@ -31,7 +31,7 @@ def rates_from_fred(raw):
     d=pd.DataFrame({'date':pd.to_datetime(raw[dates[0]],errors='raise'),
                     'rate':pd.to_numeric(raw.MORTGAGE30US,errors='coerce')})
     require(not d.date.duplicated().any(),'Duplicate FRED dates')
-    d=d.loc[np.isfinite(d.rate)&d.date.dt.year.le(2025)].copy()
+    d=d.loc[np.isfinite(d.rate)&d.rate.gt(0)&d.date.dt.year.le(2025)].copy()
     d['year']=d.date.dt.year
     a=d.groupby('year').rate.agg(['mean','count'])
     a=a.loc[a['count'].ge(50),'mean']
