@@ -1,17 +1,58 @@
-# Local data, outputs and configuration
+# Private project workspaces. Keep docs/data/ available for aggregate evidence.
 /data/
 /outputs/
 /local/
+/artifacts/
+/census_zbp/
+
+# Local settings and credentials
 .env
 .env.*
 !.env.example
 *.pem
 *.key
-# Python and notebooks
+*.p12
+*.pfx
+
+# Executed notebooks, private manifests and source files, even at the repo root
+*.ipynb
+.ipynb_checkpoints/
+source_manifest_baseline.json
+cache_manifest_baseline.json
+*.csv
+*.tsv
+*.xls
+*.xlsx
+*.xlsm
+*.zip
+*.gz
+*.parquet
+*.feather
+*.arrow
+*.dta
+*.jsonl
+
+# Local databases, fitted models and numerical caches
+*.db
+*.sqlite
+*.sqlite3
+*.duckdb
+*.pkl
+*.pickle
+*.joblib
+*.npy
+*.npz
+
+# Python, tests and local tooling
 .venv/
 venv/
 __pycache__/
 *.py[cod]
-.ipynb_checkpoints/
 .pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+*.log
 .DS_Store
+Thumbs.db
