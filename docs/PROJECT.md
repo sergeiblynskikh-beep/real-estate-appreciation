@@ -26,10 +26,10 @@ The [E01–E08 roadmap](ROADMAP.md) addresses the initial area study. It tests f
 
 | Track | State | Next action |
 |---|---|---|
-| Research | E01 proposed. No research run authorized by publishing the roadmap or updating governance. | Agree on E01 scope, locate the frozen private inputs and verify them before replay. |
-| Original analysis | M01 accepted and merged in [#11](https://github.com/sergeiblynskikh-beep/real-estate-appreciation/pull/11). The 2025 endpoints have been examined. | Preserve the results as the reference for E01. |
+| Research | [E01 replay and diagnostics](data/E01_REPLAY.md) completed locally; acceptance subject to exact-head review and merge. | Approve E01 evidence, then agree on E02 scope and gates before scoring. |
+| Original analysis | M01 accepted and merged in [#11](https://github.com/sergeiblynskikh-beep/real-estate-appreciation/pull/11). The 2025 endpoints have been examined. | Preserve the reproduced results as the reference for later experiments. |
 | Submission follow-up | [R01 / #12](https://github.com/sergeiblynskikh-beep/real-estate-appreciation/issues/12) is separate. | Use its issue for any requested submission work. It imposes no research prerequisites. |
-| F01 · Townhomes | Part of the end goal. Implementation proposed. | Propose an early data availability check alongside E01, before investing in a longer ZIP study. Determine whether dated townhome sales, unit characteristics and association records can support the comparison. |
+| F01 · Townhomes | Part of the end goal. Implementation proposed. | Propose an early data availability check alongside E02, before investing in a longer ZIP study. Determine whether dated townhome sales, unit characteristics and association records can support the comparison. |
 
 **For a new session** check [open issues](https://github.com/sergeiblynskikh-beep/real-estate-appreciation/issues?q=is%3Aissue+is%3Aopen) and [pull requests](https://github.com/sergeiblynskikh-beep/real-estate-appreciation/pulls) for live state. Read the last handoff in the relevant issue. Earlier “pending” statements in historical evidence are snapshots. Use the merged decisions below for their disposition.
 
@@ -39,13 +39,13 @@ The [E01–E08 roadmap](ROADMAP.md) addresses the initial area study. It tests f
 - **Measures.** Zillow December All Homes mid-tier ZHVI and FHFA annual ZIP5 HPI cover different property populations and periods. Keep labels separate. Original cumulative nominal growth was `100 × (V[t+h] / V[t] − 1)`. The primary task used Zillow five-year growth. Supporting tasks used Zillow one-year and FHFA five- and ten-year growth.
 - **Design.** Exact calendar endpoints and strict training maturity `s + h < T`. Historical mean and five-year CAGR extrapolation benchmarks, linear regression and a fixed decision tree. See the [original validation protocol](data/D01_VALIDATION.md) and [source manifest](data/D01_SOURCE_MANIFEST.md).
 - **Evidence.** M01 records 262 development and 24 final evaluation rows. All four final machine learning candidates had negative R². The primary model's matched Spearman fell from 0.728 to −0.058. The final outcomes share a 2025 endpoint. Repeated rows and overlapping years cannot be counted as independent replications.
-- **Unresolved checks.** D02 reports 35/35 source and cache fingerprints, 48/52 feature checks and 18/18 chronological audits. Independent geography checks and confirmation of clean offline execution were waived. Saved output inspection does not resolve these gaps. Revised historical inputs also limit real-time claims.
+- **Replay evidence.** [E01](data/E01_REPLAY.md) reports owner-run 35/35 integrity, 155/155 geography reconciliation, fresh-process replay, 203/203 published metric checks, 286/286 ledger and error identity checks, and 61 origin-only eligibility rosters. Physical network disconnection and independent replication remain unconfirmed; revised historical inputs limit real-time claims. Primary final bias share was 80.619%, but centered error exceeded the constant mean benchmark and ranking remained negative.
 
 ## Research sequence
 
 | Work | Decision to support |
 |---|---|
-| E01 · Replay | Can the original results be recovered, and how much squared error is shared market bias? |
+| E01 · Replay | Reproduced; market bias dominant for primary final model but not all models. See [evidence](data/E01_REPLAY.md). |
 | E02 · History and benchmarks | Does restoring FHFA history help on the same test ZIPs, and which simple rules are hard to beat? |
 | E03 · Relative performance | Does a model trained on local differences outperform those rules across distinct periods? |
 | E04–E06 · Robustness | Does any signal transfer across measures and markets or improve with additional features? |
@@ -66,5 +66,6 @@ Follow the [research protocol](RESEARCH.md) and the decision gates in the roadma
 | M01 | [Modeling evidence accepted, practical use declined](data/M01_ACCEPTANCE.md) | [#11](https://github.com/sergeiblynskikh-beep/real-estate-appreciation/pull/11) |
 | Roadmap | Independent review published, implementation proposed | [#14](https://github.com/sergeiblynskikh-beep/real-estate-appreciation/pull/14) |
 | G02 | [Research working agreement](../AGENTS.md) and experiment workflow adopted | [#16](https://github.com/sergeiblynskikh-beep/real-estate-appreciation/pull/16) |
+| E01 | [Replay and diagnostic evidence](data/E01_REPLAY.md), proposed acceptance; practical use remains NO-GO | [#19](https://github.com/sergeiblynskikh-beep/real-estate-appreciation/issues/19) |
 
 Update this checkpoint when the accepted evidence, decision or next work changes. Link a new aggregate result in the same PR. Use the issue for day-to-day progress and the verified merge link after acceptance.
